@@ -9,11 +9,11 @@ ALLOWED_HOSTS = ["*"]
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'tabbycat',
-        'USER': 'tabbycat',
-        'PASSWORD': 'tabbycat',
-        'HOST': 'db',
-        'PORT': 5432, # Non-standard to prevent collisions,
+        'NAME': os.environ.get('DB_NAME', 'tabbycat'),
+        'USER': os.environ.get('DB_USER', 'tabbycat'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'tabbycat'),
+        'HOST': os.environ.get('DB_HOST', 'db'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
