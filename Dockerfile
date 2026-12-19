@@ -39,3 +39,6 @@ RUN chmod a+rx /tcd /tcd/tabbycat /tcd/tabbycat/staticfiles /tcd/tabbycat/static
     && chmod a+r /tcd/tabbycat/staticfiles/root/robots.txt \
                  /tcd/tabbycat/staticfiles/root/favicon.ico \
                  /tcd/tabbycat/staticfiles/root/navigatorPush.service.js
+
+RUN apt-get update && apt-get install -y --no-install-recommends redis-server && rm -rf /var/lib/apt/lists/*
+RUN chmod +x /tcd/start.sh
