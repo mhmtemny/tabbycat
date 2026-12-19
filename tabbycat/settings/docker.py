@@ -49,3 +49,16 @@ if bool(int(os.environ['DOCKER_REDIS'])) if 'DOCKER_REDIS' in os.environ else Fa
             },
         },
     }
+# Oturumları Redis/RAM yerine doğrudan Cloud SQL (PostgreSQL) veritabanında tut
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
+# Cloud Run'da ayrı bir Redis servisi olmadığı için önbelleği yerel belleğe al
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    }
+}
+
+# Tüm worker ve container'ların oturumu ortak tanıması için sabit SECRET_KEY
+if os.environ.get('SECRET_KEY'):
+    SECRET_KEY = os.environ['SECRET_KEY']
