@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
-{% block head-title %}<span class="emoji">👋</span> {% trans "Welcome!" %}{% endblock %}
-{% block page-title %}Home{% endblock %}
+{% block head-title %}Turnuva Portalı{% endblock %}
+{% block page-title %}Ana Sayfa{% endblock %}
 
 {% block page-alerts %}
   {% include 'errors/database_limit_warning.html' %}
@@ -10,6 +10,26 @@
 {% endblock %}
 
 {% block content %}
+
+<div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, #0b1426 0%, #132240 100%); border-radius: 12px;">
+  <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center text-center text-md-left flex-column flex-md-row">
+      <img src="{% static 'smyrna-logo.png' %}" width="64" height="64" alt="Smyrna Debate" class="mb-3 mb-md-0 mr-md-4" style="border-radius: 12px; border: 1px solid rgba(212, 175, 100, 0.35);">
+      <div>
+        <h2 class="h4 mb-1 font-weight-bold" style="color: #f8f5ee; letter-spacing: 0.4px;">Smyrna Debate Community</h2>
+        <p class="mb-0 small" style="color: #b8c2d6;">
+          Güncel turnuvalar, eşleşmeler, jüri atamaları ve sonuç arşivine buradan ulaşabilirsiniz.
+        </p>
+      </div>
+    </div>
+    <div class="mt-3 mt-md-0 ml-md-3">
+      <a href="mailto:smyrnadebatecommunity@gmail.com" class="btn btn-sm px-3 py-2" style="color: #e2c278; border: 1px solid rgba(226, 194, 120, 0.45); background: rgba(226, 194, 120, 0.08); border-radius: 8px; white-space: nowrap;">
+        <i data-feather="mail" class="mr-1" style="width: 14px; height: 14px;"></i>
+        İletişim
+      </a>
+    </div>
+  </div>
+</div>
 
 {% for tournament in tournaments %}
   {% include "tournament_index_links.html" %}
